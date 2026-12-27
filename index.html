@@ -19,7 +19,10 @@
   </nav>
   <main>
     <section id="analyse">
-      <header><h1>AI Creator Detect</h1><p>Instagram 帳號及相片證據分析</p></header>
+      <header id="home-heading"><h1>AI Creator Detect</h1><p>Instagram 帳號及相片證據分析</p></header>
+      <div id="report" aria-live="polite"></div>
+      <details id="analysis-data" open>
+        <summary hidden>分析資料</summary>
       <form id="input" class="panel">
         <label for="link">Instagram 連結</label>
         <input id="link" type="text" inputmode="url" placeholder="instagram.com/帳號" autocomplete="off" aria-describedby="link-info">
@@ -29,10 +32,10 @@
         <output id="file-info" aria-live="polite">支援單張或多張圖片</output>
         <div id="pending"></div>
         <button class="primary" type="submit">開始分析</button>
+        <p id="progress" class="subtle" role="status"></p>
         <p class="subtle">圖片同文字只會喺呢部裝置處理。</p>
       </form>
-      <p id="progress" role="status"></p>
-      <div id="report" aria-live="polite"></div>
+      </details>
       <details class="tools">
         <summary>外部工具</summary>
         <button type="button" id="nai">打開 AI or NAI（可複製帖文或 Reel 連結）</button>
@@ -47,6 +50,8 @@
       <div class="panel">
         <label for="theme">外觀</label>
         <select id="theme"><option value="system">跟隨系統</option><option value="light">淺色</option><option value="dark">深色</option></select>
+        </div>
+      <div class="panel settings-info">
         <p id="offline" role="status">準備離線功能中。</p>
         <p>可用瀏覽器選單加入主畫面。清除網站資料可能會移除紀錄同離線資源。</p>
       </div>
