@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self'; img-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/app-192.png">
+  <link rel="icon" href="./icons/app-192.png">
+  <title>AI Creator Detect</title>
+  <link rel="stylesheet" href="./src/app.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <nav aria-label="主要導覽">
+    <button type="button" data-page="analyse" aria-current="page">分析</button>
+    <button type="button" data-page="history">紀錄</button>
+    <button type="button" data-page="settings">設定</button>
+  </nav>
+  <main>
+    <section id="analyse">
+      <header><h1>AI Creator Detect</h1><p>Instagram 帳號及相片證據分析</p></header>
+      <form id="input" class="panel">
+        <label for="link">Instagram 連結</label>
+        <input id="link" type="text" inputmode="url" placeholder="instagram.com/帳號" autocomplete="off" aria-describedby="link-info">
+        <output id="link-info" aria-live="polite"></output>
+        <input id="files" class="file-picker" type="file" accept="image/*,.heic,.heif" multiple aria-describedby="file-info">
+        <label id="upload-label" class="upload" for="files">加入圖片或截圖</label>
+        <output id="file-info" aria-live="polite">支援單張或多張圖片</output>
+        <div id="pending"></div>
+        <button class="primary" type="submit">開始分析</button>
+        <p class="subtle">圖片同文字只會喺呢部裝置處理。</p>
+      </form>
+      <p id="progress" role="status"></p>
+      <div id="report" aria-live="polite"></div>
+      <details class="tools">
+        <summary>外部工具</summary>
+        <button type="button" id="nai">打開 AI or NAI（可複製帖文或 Reel 連結）</button>
+        <p id="nai-status" role="status"></p>
+        <a class="action" href="https://www.aibotornot.com/" target="_blank" rel="noopener noreferrer">前往 AIBotOrNot 首頁查閱公開紀錄</a>
+        <p>如已有 Hive 結果，可以加入結果截圖。</p>
+      </details>
+    </section>
+    <section id="history" hidden><h1>紀錄</h1><p>已保存嘅報告只存喺呢個瀏覽器。</p><div id="saved"></div></section>
+    <section id="settings" hidden>
+      <h1>設定</h1>
+      <div class="panel">
+        <label for="theme">外觀</label>
+        <select id="theme"><option value="system">跟隨系統</option><option value="light">淺色</option><option value="dark">深色</option></select>
+        <p id="offline" role="status">準備離線功能中。</p>
+        <p>可用瀏覽器選單加入主畫面。清除網站資料可能會移除紀錄同離線資源。</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

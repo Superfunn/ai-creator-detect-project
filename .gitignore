@@ -1,0 +1,13 @@
+records/
+node_modules/
+dist/
+.env
+.env.*
+*.log
+test-output/
+/samples/
+/private-samples/
+/reports/
+/playwright-report/
+/browser-test-output/
+/test-results/
